@@ -1,0 +1,74 @@
+@extends('admin.layouts.admin')
+
+@section('title', 'Ajouter un terrain - Admin')
+@section('page-title', 'Ajouter un terrain')
+
+@section('content')
+    <div style="margin-bottom: 20px;">
+        <a href="{{ route('admin.terrains.index') }}" class="btn btn-secondary">← Retour à la liste</a>
+    </div>
+
+    <div class="form-card">
+        <form method="POST" action="{{ route('admin.terrains.store') }}">
+            @csrf
+
+            <div class="form-group">
+                <label for="name">Nom du terrain</label>
+                <input type="text" name="name" id="name" class="form-control" 
+                       value="{{ old('name') }}" required>
+                @error('name')
+                    <small style="color: #e74c3c;">{{ $message }}</small>
+                @enderror
+            </div>
+
+            <div class="row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label for="city">Ville</label>
+                    <input type="text" name="city" id="city" class="form-control" 
+                           value="{{ old('city') }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="price_per_hour">Prix par heure (DH)</label>
+                    <input type="number" step="0.01" name="price_per_hour" id="price_per_hour" 
+                           class="form-control" value="{{ old('price_per_hour') }}" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Adresse complète</label>
+                <textarea name="address" id="address" class="form-control" rows="3" required>{{ old('address') }}</textarea>
+            </div>
+
+            <div class="row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label for="sport_id">Sport</label>
+                    <select name="sport_id" id="sport_id" class="form-control" required>
+                        <option value="">Sélectionner un sport</option>
+                        @foreach($sports as $sport)
+                            <option value="{{ $sport->id_sport }}" {{ old('sport_id') == $sport->id_sport ? 'selected' : '' }}>
+                                {{ $sport->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="owner_id">Propriétaire</label>
+                    <select name="owner_id" id="owner_id" class="form-control" required>
+                        <option value="">Sélectionner un propriétaire</option>
+                        @foreach($owners as $owner)
+                            <option value="{{ $owner->id }}" {{ old('owner_id') == $owner->id ? 'selected' : '' }}>
+                                {{ $owner->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn-submit">Créer le terrain</button>
+            </div>
+        </form>
+    </div>
+@endsection

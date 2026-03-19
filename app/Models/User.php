@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Cashier\Billable; // Add this
+use Illuminate\Notifications\Notifiable; // Add this import
 
 class User extends Authenticatable
 {
-    use Billable; // Add this trait
+    use Notifiable,Billable; // Add this trait
     
     protected $table = 'users';
     protected $primaryKey = 'id';

@@ -283,10 +283,10 @@
     
     function selectSlot(slotId, element) {
         // Don't allow selecting booked slots
-        if (element.classList.contains('booked')) {
-            return;
-        }
-        
+     if (element.classList.contains('booked')) {
+        alert('Ce créneau est déjà réservé. Veuillez choisir un autre créneau.');
+        return;
+    }
         // Deselect previous slot
         if (selectedSlotElement) {
             selectedSlotElement.classList.remove('selected');

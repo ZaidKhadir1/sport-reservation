@@ -86,18 +86,31 @@
                 <td>{{ $booking->terrain->name }}</td>
                 <td>{{ \Carbon\Carbon::parse($booking->date)->format('d/m/Y') }}</td>
                 <td>{{ substr($booking->timeSlot->start_time, 0, 5) }} - {{ substr($booking->timeSlot->end_time, 0, 5) }}</td>
+                
+                <!-- UPDATED: Status column with email indicator -->
                 <td>
-                    <span style="display: inline-block; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;
-                                    @if($booking->status == 'confirmed') background: #d4edda; color: #155724;
-                                    @elseif($booking->status == 'pending') background: #fff3cd; color: #856404;
-                                    @else background: #f8d7da; color: #721c24;
-                                    @endif">
-                        @if($booking->status == 'confirmed') ✓ Confirmée
-                        @elseif($booking->status == 'pending') ⏳ En attente
-                        @else ✗ Annulée
+                    <div style="text-align: center;">
+                        <span style="display: inline-block; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;
+                                      @if($booking->status == 'confirmed') background: #d4edda; color: #155724;
+                                      @elseif($booking->status == 'pending') background: #fff3cd; color: #856404;
+                                      @else background: #f8d7da; color: #721c24;
+                                      @endif">
+                            @if($booking->status == 'confirmed') ✓ Confirmée
+                            @elseif($booking->status == 'pending') ⏳ En attente
+                            @else ✗ Annulée
+                            @endif
+                        </span>
+                        
+                        <!-- Email indicator for confirmed/cancelled bookings -->
+                        @if($booking->status == 'confirmed' || $booking->status == 'cancelled')
+                        <br>
+                        <small style="color: #3498db; font-size: 0.7rem; display: inline-block; margin-top: 3px;">
+                            📧 Email envoyé au client
+                        </small>
                         @endif
-                    </span>
+                    </div>
                 </td>
+                
                 <td>{{ number_format($booking->terrain->price_per_hour, 2) }} DH</td>
                 <td>
                     <div style="display: flex; gap: 5px; flex-wrap: wrap;">
@@ -111,7 +124,7 @@
                             @method('PUT')
                             <button type="submit" class="btn btn-success"
                                 style="padding: 3px 8px; font-size: 0.8rem; background: #27ae60; color: white; border: none; border-radius: 3px; cursor: pointer;"
-                                onclick="return confirm('Confirmer cette réservation ?')">
+                                onclick="return confirm('Confirmer cette réservation ? Un email sera envoyé au client.')">
                                 ✓ Confirmer
                             </button>
                         </form>
@@ -137,7 +150,7 @@
                             @method('PUT')
                             <button type="submit" class="btn btn-danger"
                                 style="padding: 3px 8px; font-size: 0.8rem; background: #e74c3c; color: white; border: none; border-radius: 3px; cursor: pointer;"
-                                onclick="return confirm('Annuler cette réservation ?')">
+                                onclick="return confirm('Annuler cette réservation ? Un email sera envoyé au client.')">
                                 ✗ Annuler
                             </button>
                         </form>

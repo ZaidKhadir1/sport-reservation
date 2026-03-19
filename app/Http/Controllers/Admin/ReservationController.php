@@ -7,7 +7,8 @@ use App\Models\Reservation;
 use App\Models\Terrain;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
-
+use App\Notifications\BookingConfirmedNotification;
+use App\Notifications\BookingCancelledNotification;
 class ReservationController extends Controller
 {
     /**
@@ -71,20 +72,31 @@ class ReservationController extends Controller
     /**
      * Update reservation status.
      */
-    public function updateStatus(Request $request, $id)
-    {
-        $reservation = Reservation::findOrFail($id);
+public function updateStatus(Request $request, $id)
+{
+    $reservation = Reservation::findOrFail($id);
 
-        $request->validate([
-            'status' => 'required|in:pending,confirmed,cancelled',
-        ]);
+    $request->validate([
+        'status' => 'required|in:pending,confirmed,cancelled',
+    ]);
 
-        $oldStatus = $reservation->status;
-        $reservation->update(['status' => $request->status]);
-
-        return redirect()->route('admin.reservations.index')
-            ->with('success', "Statut de la réservation changé de '$oldStatus' à '{$request->status}'.");
+    $oldStatus = $reservation->status;
+    $reservation->update(['status' => $request->status]);
+    
+    // Send notification to client based on new status
+    if ($request->status === 'confirmed') {
+        $reservation->user->notify(new BookingConfirmedNotification($reservation));
+        $message = "confirmée. Un email a été envoyé au client.";
+    } elseif ($request->status === 'cancelled') {
+        $reservation->user->notify(new BookingCancelledNotification($reservation));
+        $message = "annulée. Un email a été envoyé au client.";
+    } else {
+        $message = "remise en attente.";
     }
+
+    return redirect()->route('admin.reservations.index')
+        ->with('success', "Réservation #{$reservation->id_reservation} {$message}");
+}
 
     /**
      * Remove the specified reservation.

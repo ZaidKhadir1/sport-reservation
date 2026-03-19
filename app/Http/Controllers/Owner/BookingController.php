@@ -8,6 +8,8 @@ use App\Models\Terrain;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
+use App\Notifications\BookingConfirmedNotification;
+use App\Notifications\BookingCancelledNotification;
 
 class BookingController extends Controller
 {
@@ -101,8 +103,11 @@ class BookingController extends Controller
 
         $booking->update(['status' => 'confirmed']);
 
+        // Send notification to client
+        $booking->user->notify(new BookingConfirmedNotification($booking));
+
         return redirect()->route('owner.bookings.index')
-            ->with('success', "Réservation #{$booking->id_reservation} confirmée avec succès.");
+            ->with('success', "Réservation #{$booking->id_reservation} confirmée. Un email a été envoyé au client.");
     }
 
     /**
@@ -121,8 +126,11 @@ class BookingController extends Controller
 
         $booking->update(['status' => 'cancelled']);
 
+        // Send notification to client
+        $booking->user->notify(new BookingCancelledNotification($booking));
+
         return redirect()->route('owner.bookings.index')
-            ->with('success', "Réservation #{$booking->id_reservation} annulée.");
+            ->with('success', "Réservation #{$booking->id_reservation} annulée. Un email a été envoyé au client.");
     }
 
     /**

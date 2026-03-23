@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Admin Panel') - SportReserve Admin</title>
-    
+    <!-- Font Awesome 6 (Free) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -238,7 +239,7 @@
     <!-- Sidebar -->
     <div class="sidebar">
         <div class="sidebar-header">
-            <h2>⚽ SportReserve</h2>
+            <h2><i class="fas fa-futbol"></i> SportReserve</h2>
             <p>Admin Panel</p>
         </div>
 
@@ -249,18 +250,18 @@
 
         <ul class="sidebar-menu">
             <li class="section-title">GESTION</li>
-            <li><a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">📊 Dashboard</a></li>
-            <li><a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">👥 Utilisateurs</a></li>
-            <li><a href="{{ route('admin.terrains.index') }}" class="{{ request()->routeIs('admin.terrains.*') ? 'active' : '' }}">🏟️ Terrains</a></li>
-            <li><a href="{{ route('admin.sports.index') }}" class="{{ request()->routeIs('admin.sports.*') ? 'active' : '' }}">🏅 Sports</a></li>
-            <li><a href="{{ route('admin.reservations.index') }}" class="{{ request()->routeIs('admin.reservations.*') ? 'active' : '' }}">📅 Réservations</a></li>
+            <li><a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}"><i class="fas fa-users"></i> Utilisateurs</a></li>
+            <li><a href="{{ route('admin.terrains.index') }}" class="{{ request()->routeIs('admin.terrains.*') ? 'active' : '' }}"><i class="fas fa-map-marker-alt"></i> Terrains</a></li>
+            <li><a href="{{ route('admin.sports.index') }}" class="{{ request()->routeIs('admin.sports.*') ? 'active' : '' }}"><i class="fas fa-medal"></i> Sports</a></li>
+            <li><a href="{{ route('admin.reservations.index') }}" class="{{ request()->routeIs('admin.reservations.*') ? 'active' : '' }}"><i class="fas fa-calendar-alt"></i> Réservations</a></li>
             
             <li class="section-title">SYSTÈME</li>
-            <li><a href="{{ route('home') }}" target="_blank">🌐 Voir le site</a></li>
+            <li><a href="{{ route('home') }}" target="_blank"><i class="fas fa-globe"></i> Voir le site</a></li>
             <li>
                 <form method="POST" action="{{ route('logout') }}" id="logout-form-sidebar">
                     @csrf
-                    <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form-sidebar').submit();">🚪 Déconnexion</a>
+                    <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form-sidebar').submit();"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
                 </form>
             </li>
         </ul>
@@ -273,7 +274,7 @@
             <div class="user-info">
                 <span>{{ Auth::user()->name }}</span>
                 <a href="{{ route('logout') }}" class="btn-logout" 
-                   onclick="event.preventDefault(); document.getElementById('logout-form-top').submit();">Déconnexion</a>
+                   onclick="event.preventDefault(); document.getElementById('logout-form-top').submit();"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
                 <form id="logout-form-top" action="{{ route('logout') }}" method="POST" style="display: none;">
                     @csrf
                 </form>

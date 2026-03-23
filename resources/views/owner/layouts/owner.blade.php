@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Owner Panel') - SportReserve Owner</title>
-    
+    <!-- Font Awesome 6 (Free) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -243,7 +244,7 @@
     <!-- Sidebar -->
     <div class="sidebar">
         <div class="sidebar-header">
-            <h2>⚽ SportReserve</h2>
+            <h2> <i class="fas fa-futbol"></i>  SportReserve</h2>
             <p>Owner Panel</p>
         </div>
 
@@ -254,16 +255,16 @@
 
         <ul class="sidebar-menu">
             <li class="section-title">GESTION</li>
-            <li><a href="{{ route('owner.dashboard') }}" class="{{ request()->routeIs('owner.dashboard') ? 'active' : '' }}">📊 Dashboard</a></li>
-            <li><a href="{{ route('owner.terrains.index') }}" class="{{ request()->routeIs('owner.terrains.*') ? 'active' : '' }}">🏟️ Mes Terrains</a></li>
-            <li><a href="{{ route('owner.bookings.index') }}" class="{{ request()->routeIs('owner.bookings.*') ? 'active' : '' }}">📅 Réservations</a></li>
+            <li><a href="{{ route('owner.dashboard') }}" class="{{ request()->routeIs('owner.dashboard') ? 'active' : '' }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="{{ route('owner.terrains.index') }}" class="{{ request()->routeIs('owner.terrains.*') ? 'active' : '' }}"><i class="fas fa-map-marker-alt"></i> Mes Terrains</a></li>
+            <li><a href="{{ route('owner.bookings.index') }}" class="{{ request()->routeIs('owner.bookings.*') ? 'active' : '' }}"><i class="fas fa-calendar-alt"></i> Réservations</a></li>
             
             <li class="section-title">SYSTÈME</li>
-            <li><a href="{{ route('home') }}" target="_blank">🌐 Voir le site</a></li>
+            <li><a href="{{ route('home') }}" target="_blank"><i class="fas fa-globe"></i> Voir le site</a></li>
             <li>
                 <form method="POST" action="{{ route('logout') }}" id="logout-form-owner">
                     @csrf
-                    <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form-owner').submit();">🚪 Déconnexion</a>
+                    <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form-owner').submit();"><i class="fas fa-sign-out-alt"></i>  Déconnexion</a>
                 </form>
             </li>
         </ul>
@@ -276,7 +277,7 @@
             <div class="user-info">
                 <span>{{ Auth::user()->name }}</span>
                 <a href="{{ route('logout') }}" class="btn-logout" 
-                   onclick="event.preventDefault(); document.getElementById('logout-form-top').submit();">Déconnexion</a>
+                   onclick="event.preventDefault(); document.getElementById('logout-form-top').submit();"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
                 <form id="logout-form-top" action="{{ route('logout') }}" method="POST" style="display: none;">
                     @csrf
                 </form>

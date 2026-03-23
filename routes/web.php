@@ -147,4 +147,15 @@ Route::middleware(['auth'])->prefix('payment')->name('payment.')->group(function
     Route::get('/success/{reservationId}', [App\Http\Controllers\PaymentController::class, 'paymentSuccess'])->name('success');
     Route::get('/cancel/{reservationId}', [App\Http\Controllers\PaymentController::class, 'paymentCancel'])->name('cancel');
     Route::post('/webhook/paypal', [App\Http\Controllers\PaymentController::class, 'handlePayPalWebhook'])->name('webhook.paypal');
+});// Review routes
+Route::middleware(['auth'])->prefix('reviews')->name('reviews.')->group(function () {
+    Route::get('/create/{reservationId}', [App\Http\Controllers\ReviewController::class, 'create'])->name('create');
+    Route::post('/store/{reservationId}', [App\Http\Controllers\ReviewController::class, 'store'])->name('store');
+    Route::get('/edit/{id}', [App\Http\Controllers\ReviewController::class, 'edit'])->name('edit');
+    Route::put('/update/{id}', [App\Http\Controllers\ReviewController::class, 'update'])->name('update');
+    Route::delete('/delete/{id}', [App\Http\Controllers\ReviewController::class, 'destroy'])->name('destroy');
+    Route::get('/terrain/{terrainId}', [App\Http\Controllers\ReviewController::class, 'showTerrainReviews'])->name('terrain');
 });
+// Contact routes
+Route::get('/contact', [App\Http\Controllers\ContactController::class, 'index'])->name('contact');
+Route::post('/contact', [App\Http\Controllers\ContactController::class, 'send'])->name('contact.send');

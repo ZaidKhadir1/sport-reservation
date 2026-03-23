@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Sport Reservation') - Book Your Sports Field</title>
-
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- CSS -->
     <style>
         * {
@@ -314,7 +315,7 @@
     <header>
         <nav>
             <div class="logo">
-                <a href="/">⚽ SportReserve</a>
+                <a href="/"><i class="fas fa-futbol"></i> SportReserve</a>
             </div>
             <div class="nav-links">
                 <a href="{{ route('home') }}">Accueil</a>
@@ -326,17 +327,17 @@
                 @elseif(Auth::user()->role === 'owner')
                 <a href="{{ route('owner.dashboard') }}" style="background: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 5px;">Owner Panel</a>
                 @else
-                <a href="{{ route('user.dashboard') }}">Dashboard</a>
+                <a href="{{ route('user.dashboard') }}"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
                 @endif
-                <a href="{{ route('reservations.my') }}">Mes réservations</a>
+                <a href="{{ route('reservations.my') }}"><i class="fas fa-calendar-check"></i>Mes réservations</a>
                 <a href="{{ route('logout') }}"
-                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Déconnexion</a>
+                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"><i class="fas fa-sign-out-alt"></i>Déconnexion</a>
                 <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                     @csrf
                 </form>
                 @else
-                <a href="{{ route('login') }}" class="btn-login">Connexion</a>
-                <a href="{{ route('register') }}" class="btn-register">Inscription</a>
+                <a href="{{ route('login') }}" class="btn-login"><i class="fas fa-sign-in-alt"></i>Connexion</a>
+                <a href="{{ route('register') }}" class="btn-register"><i class="fas fa-user-plus"></i>Inscription</a>
                 @endauth
             </div>
         </nav>

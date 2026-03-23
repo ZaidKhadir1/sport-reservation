@@ -126,17 +126,17 @@
                 <ul style="list-style: none; padding: 0;">
                     <li style="margin-bottom: 10px;">
                         <a href="{{ route('terrains.index') }}" style="color: #667eea; text-decoration: none;">
-                            🔍 Rechercher un terrain
+                            <i class="fas fa-search"></i>  Rechercher un terrain
                         </a>
                     </li>
                     <li style="margin-bottom: 10px;">
                         <a href="{{ route('reservations.my') }}" style="color: #667eea; text-decoration: none;">
-                            📅 Mes réservations
+                            <i class="fas fa-calendar-check"></i> Mes réservations
                         </a>
                     </li>
                     <li style="margin-bottom: 10px;">
                         <a href="{{ route('user.booking-history') }}" style="color: #667eea; text-decoration: none;">
-                            📚 Historique complet
+                            <i class="fas fa-book"></i> Historique complet
                         </a>
                     </li>
                 </ul>

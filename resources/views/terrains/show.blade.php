@@ -113,8 +113,8 @@
             {{ $terrain->sport->name }} • {{ $terrain->city }}
         </p>
         <div style="display: flex; gap: 20px; margin-top: 20px;">
-            <span>💰 {{ number_format($terrain->price_per_hour, 2) }} DH/heure</span>
-            <span>⭐ {{ number_format($avgRating, 1) }}/5 ({{ $reviewsCount }} avis)</span>
+            <span><i class="fas fa-dollar-sign" style="color: #667eea; width: 20px;"></i> {{ number_format($terrain->price_per_hour, 2) }} DH/heure</span>
+            <span> <i class="fas fa-star" style="color: #667eea; width: 20px;"></i> {{ number_format($avgRating, 1) }}/5 ({{ $reviewsCount }} avis)</span>
         </div>
     </div>
 
@@ -196,16 +196,29 @@
             </div>
         </div>
 
-        <!-- Right Column - Info & Reviews -->
-        <div>
-            <!-- Terrain Info -->
-            <div class="info-card">
-                <h3>Informations</h3>
-                <p style="margin: 10px 0;"><strong>📍 Adresse:</strong> {{ $terrain->address }}</p>
-                <p style="margin: 10px 0;"><strong>🏙️ Ville:</strong> {{ $terrain->city }}</p>
-                <p style="margin: 10px 0;"><strong>👤 Propriétaire:</strong> {{ $terrain->owner->name }}</p>
-                <p style="margin: 10px 0;"><strong>🏷️ Sport:</strong> {{ $terrain->sport->name }}</p>
-            </div>
+<!-- Right Column - Info & Reviews -->
+<div>
+    <!-- Terrain Info -->
+    <div class="info-card">
+        <h3><i class="fas fa-info-circle"></i> Informations</h3>
+        <p style="margin: 10px 0;">
+            <i class="fas fa-map-marker-alt" style="color: #667eea; width: 20px;"></i> 
+            <strong>Adresse:</strong> {{ $terrain->address }}
+        </p>
+        <p style="margin: 10px 0;">
+            <i class="fas fa-city" style="color: #667eea; width: 20px;"></i> 
+            <strong>Ville:</strong> {{ $terrain->city }}
+        </p>
+        <p style="margin: 10px 0;">
+            <i class="fas fa-user" style="color: #667eea; width: 20px;"></i> 
+            <strong>Propriétaire:</strong> {{ $terrain->owner->name }}
+        </p>
+        <p style="margin: 10px 0;">
+            <i class="fas fa-futbol" style="color: #667eea; width: 20px;"></i> 
+            <strong>Sport:</strong> {{ $terrain->sport->name }}
+        </p>
+    </div>
+</div>
 
             <!-- Reviews -->
             <div class="info-card">

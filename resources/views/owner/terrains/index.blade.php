@@ -28,6 +28,7 @@
         <thead>
             <tr>
                 <th>ID</th>
+                <th>Image</th>
                 <th>Nom</th>
                 <th>Sport</th>
                 <th>Ville</th>
@@ -41,6 +42,16 @@
             @foreach($terrains as $terrain)
             <tr>
                 <td>#{{ $terrain->id_terrain }}</td>
+                <td>
+                    @if($terrain->image)
+                    <img src="{{ asset('storage/' . $terrain->image) }}"
+                        style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                    @else
+                    <div style="width: 50px; height: 50px; background: #ddd; border-radius: 5px; display: flex; align-items: center; justify-content: center;">
+                        ⚽
+                    </div>
+                    @endif
+                </td>
                 <td><strong>{{ $terrain->name }}</strong></td>
                 <td>{{ $terrain->sport->name }}</td>
                 <td>{{ $terrain->city }}</td>

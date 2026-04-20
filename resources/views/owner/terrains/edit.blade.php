@@ -9,7 +9,7 @@
 </div>
 
 <div class="table-container" style="max-width: 600px;">
-    <form method="POST" action="{{ route('owner.terrains.update', $terrain->id_terrain) }}">
+    <form method="POST" action="{{ route('owner.terrains.update', $terrain->id_terrain) }}" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
@@ -63,6 +63,30 @@
             <small style="color: #e74c3c;">{{ $message }}</small>
             @enderror
         </div>
+
+        <div class="form-group">
+            <label for="image">Photo du terrain</label>
+
+            @if($terrain->image && file_exists(storage_path('app/public/' . $terrain->image)))
+            <div style="margin-bottom: 10px;">
+                <img src="{{ asset('storage/' . $terrain->image) }}"
+                    style="width: 100px; height: 100px; object-fit: cover; border-radius: 10px;">
+                <br>
+                <small>Image actuelle</small>
+            </div>
+            @elseif($terrain->image)
+            <div style="margin-bottom: 10px;">
+                <img src="{{ asset('storage/' . $terrain->image) }}"
+                    style="width: 100px; height: 100px; object-fit: cover; border-radius: 10px;">
+                <br>
+                <small>Image actuelle (chemin : {{ $terrain->image }})</small>
+            </div>
+            @endif
+
+            <input type="file" name="image" id="image" class="form-control" accept="image/*">
+            <small>Choisissez une nouvelle image pour la remplacer (laissez vide pour conserver l'actuelle)</small>
+        </div>
+        <!-- ⬆️⬆️⬆️ FIN SECTION IMAGE ⬆️⬆️⬆️ -->
 
         <div class="form-group">
             <button type="submit" class="btn btn-primary">Mettre à jour</button>

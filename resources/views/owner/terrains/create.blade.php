@@ -9,9 +9,8 @@
 </div>
 
 <div class="table-container" style="max-width: 600px;">
-    <form method="POST" action="{{ route('owner.terrains.store') }}">
+<form method="POST" action="{{ route('owner.terrains.store') }}" enctype="multipart/form-data">
         @csrf
-
         <div class="form-group">
             <label for="name">Nom du terrain</label>
             <input type="text" name="name" id="name" class="form-control"
@@ -58,6 +57,13 @@
             <input type="number" step="0.01" name="price_per_hour" id="price_per_hour"
                 class="form-control" value="{{ old('price_per_hour') }}" required>
             @error('price_per_hour')
+            <small style="color: #e74c3c;">{{ $message }}</small>
+            @enderror
+        </div>
+        <div class="form-group">
+            <label for="image">Photo du terrain</label>
+            <input type="file" name="image" id="image" class="form-control" accept="image/*">
+            @error('image')
             <small style="color: #e74c3c;">{{ $message }}</small>
             @enderror
         </div>

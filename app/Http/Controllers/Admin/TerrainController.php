@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\TimeSlot;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class TerrainController extends Controller
 {
@@ -22,10 +23,10 @@ class TerrainController extends Controller
         // Search functionality
         if ($request->has('search')) {
             $search = $request->search;
-            $query->where(function($q) use ($search) {
+            $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('city', 'like', "%{$search}%")
-                  ->orWhere('address', 'like', "%{$search}%");
+                    ->orWhere('city', 'like', "%{$search}%")
+                    ->orWhere('address', 'like', "%{$search}%");
             });
         }
 
@@ -40,10 +41,10 @@ class TerrainController extends Controller
         }
 
         $terrains = $query->latest()->paginate(15);
-        
+
         // Get sports for filter dropdown
         $sports = Sport::all();
-        
+
         // Get cities for filter dropdown
         $cities = Terrain::distinct('city')->pluck('city');
 
@@ -57,7 +58,7 @@ class TerrainController extends Controller
     {
         $sports = Sport::all();
         $owners = User::where('role', 'owner')->get();
-        
+
         return view('admin.terrains.create', compact('sports', 'owners'));
     }
 
@@ -73,13 +74,20 @@ class TerrainController extends Controller
             'price_per_hour' => 'required|numeric|min:0',
             'owner_id' => 'required|exists:users,id',
             'sport_id' => 'required|exists:sports,id_sport',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
+
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('terrains', 'public');
+        }
 
         Terrain::create([
             'name' => $request->name,
             'city' => $request->city,
             'address' => $request->address,
             'price_per_hour' => $request->price_per_hour,
+            'image' => $imagePath,
             'owner_id' => $request->owner_id,
             'sport_id' => $request->sport_id,
         ]);
@@ -96,7 +104,7 @@ class TerrainController extends Controller
         $terrain = Terrain::findOrFail($id);
         $sports = Sport::all();
         $owners = User::where('role', 'owner')->get();
-        
+
         return view('admin.terrains.edit', compact('terrain', 'sports', 'owners'));
     }
 
@@ -114,16 +122,28 @@ class TerrainController extends Controller
             'price_per_hour' => 'required|numeric|min:0',
             'owner_id' => 'required|exists:users,id',
             'sport_id' => 'required|exists:sports,id_sport',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        $terrain->update([
-            'name' => $request->name,
-            'city' => $request->city,
-            'address' => $request->address,
-            'price_per_hour' => $request->price_per_hour,
-            'owner_id' => $request->owner_id,
-            'sport_id' => $request->sport_id,
-        ]);
+        // Mise à jour des champs de base
+        $terrain->name = $request->name;
+        $terrain->city = $request->city;
+        $terrain->address = $request->address;
+        $terrain->price_per_hour = $request->price_per_hour;
+        $terrain->owner_id = $request->owner_id;
+        $terrain->sport_id = $request->sport_id;
+
+        // Gestion de l'image
+        if ($request->hasFile('image')) {
+            if ($terrain->image && Storage::disk('public')->exists($terrain->image)) {
+                Storage::disk('public')->delete($terrain->image);
+            }
+
+            $imagePath = $request->file('image')->store('terrains', 'public');
+            $terrain->image = $imagePath;
+        }
+
+        $terrain->save();
 
         return redirect()->route('admin.terrains.index')
             ->with('success', 'Terrain mis à jour avec succès.');
@@ -135,16 +155,12 @@ class TerrainController extends Controller
     public function destroy($id)
     {
         $terrain = Terrain::findOrFail($id);
-        
-        // Check if terrain has reservations
-        if ($terrain->reservations()->count() > 0) {
-            return back()->with('error', 'Impossible de supprimer ce terrain car il a des réservations.');
+
+        // Supprimer l'image
+        if ($terrain->image && Storage::disk('public')->exists($terrain->image)) {
+            Storage::disk('public')->delete($terrain->image);
         }
 
-        // Delete time slots first
-        $terrain->timeSlots()->delete();
-        
-        // Delete the terrain
         $terrain->delete();
 
         return redirect()->route('admin.terrains.index')
@@ -157,7 +173,7 @@ class TerrainController extends Controller
     public function timeSlots($id)
     {
         $terrain = Terrain::with('timeSlots')->findOrFail($id);
-        
+
         return view('admin.terrains.time-slots', compact('terrain'));
     }
 
@@ -194,10 +210,10 @@ class TerrainController extends Controller
 
             return redirect()->route('admin.terrains.index')
                 ->with('success', 'Créneaux horaires mis à jour avec succès.');
-
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->with('error', 'Une erreur est survenue. Veuillez réessayer.');
         }
     }
+    
 }

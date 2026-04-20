@@ -130,7 +130,6 @@ Route::middleware(['auth', 'owner'])->prefix('owner')->name('owner.')->group(fun
     Route::resource('terrains', App\Http\Controllers\Owner\TerrainController::class);
     Route::get('/terrains/{id}/time-slots', [App\Http\Controllers\Owner\TerrainController::class, 'timeSlots'])->name('terrains.time-slots');
     Route::put('/terrains/{id}/time-slots', [App\Http\Controllers\Owner\TerrainController::class, 'updateTimeSlots'])->name('terrains.time-slots.update');
-    
     // Bookings management
     Route::get('/bookings', [App\Http\Controllers\Owner\BookingController::class, 'index'])->name('bookings.index');
     Route::get('/bookings/{id}', [App\Http\Controllers\Owner\BookingController::class, 'show'])->name('bookings.show');
@@ -159,3 +158,33 @@ Route::middleware(['auth'])->prefix('reviews')->name('reviews.')->group(function
 // Contact routes
 Route::get('/contact', [App\Http\Controllers\ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [App\Http\Controllers\ContactController::class, 'send'])->name('contact.send');
+
+// API routes pour la home page
+Route::get('/api/stats', function () {
+    return response()->json([
+        'sports' => App\Models\Sport::count(),
+        'terrains' => App\Models\Terrain::count(),
+        'users' => App\Models\User::count(),
+        'bookings' => App\Models\Reservation::count(),
+    ]);
+});
+
+Route::get('/api/popular-terrains', function () {
+    return response()->json(
+        App\Models\Terrain::with('sport')
+            ->withCount('reservations')
+            ->orderBy('reservations_count', 'desc')
+            ->limit(6)
+            ->get()
+            ->map(function($terrain) {
+                return [
+                    'id_terrain' => $terrain->id_terrain,
+                    'name' => $terrain->name,
+                    'city' => $terrain->city,
+                    'price_per_hour' => $terrain->price_per_hour,
+                    'image' => $terrain->image,
+                    'sport_name' => $terrain->sport->name,
+                ];
+            })
+    );
+});

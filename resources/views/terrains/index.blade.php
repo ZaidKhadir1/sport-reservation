@@ -4,227 +4,220 @@
 
 @push('styles')
 <style>
-    /* Hero section */
-    .page-hero {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border-radius: 20px;
-        padding: 50px 40px;
+    /* ── HERO ── */
+    .hero-terrains {
+        background: var(--navy);
+        border-radius: var(--radius-2xl);
+        padding: 48px 40px;
         margin-bottom: 40px;
         text-align: center;
-        color: white;
         position: relative;
         overflow: hidden;
     }
 
-    .page-hero::before {
+    .hero-terrains::before {
         content: "";
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1200'%3E%3Cpath fill='rgba(255,255,255,0.05)' d='M0,0 L1200,1200 M1200,0 L0,1200' stroke-width='2'/%3E%3C/svg%3E");
-        background-repeat: repeat;
+        inset: 0;
+        background:
+            radial-gradient(ellipse 60% 50% at 15% 60%, rgba(0, 102, 255, 0.18) 0%, transparent 70%),
+            radial-gradient(ellipse 50% 40% at 85% 30%, rgba(0, 102, 255, 0.12) 0%, transparent 60%);
         pointer-events: none;
     }
 
-    .page-hero h1 {
-        font-size: 2.5rem;
+    .hero-terrains h1 {
+        font-size: 2.2rem;
         font-weight: 700;
-        margin-bottom: 15px;
+        color: #fff;
+        margin-bottom: 12px;
         position: relative;
         z-index: 1;
     }
 
-    .page-hero p {
-        font-size: 1.1rem;
-        opacity: 0.9;
-        max-width: 600px;
+    .hero-terrains p {
+        font-size: 15px;
+        color: var(--navy-200);
+        max-width: 550px;
         margin: 0 auto;
         position: relative;
         z-index: 1;
     }
 
-    /* Barre de filtres */
+    /* ── FILTER BAR ── */
     .filter-bar {
-        background: white;
-        border-radius: 60px;
-        padding: 10px;
-        margin-bottom: 30px;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--gray-200);
+        padding: 12px 16px;
+        margin-bottom: 28px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 15px;
+        gap: 16px;
     }
 
     .filter-group {
         display: flex;
         align-items: center;
-        gap: 15px;
+        gap: 12px;
         flex-wrap: wrap;
         flex: 1;
     }
 
     .filter-group .form-control {
-        border: 1px solid #e0e0e0;
-        border-radius: 40px;
-        padding: 10px 20px;
-        min-width: 180px;
-        transition: all 0.3s ease;
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius-md);
+        padding: 9px 16px;
+        min-width: 170px;
+        font-size: 14px;
+        transition: all 0.15s;
     }
 
     .filter-group .form-control:focus {
-        border-color: #667eea;
-        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        outline: none;
     }
 
     .sort-select {
-        border: 1px solid #e0e0e0;
-        border-radius: 40px;
-        padding: 10px 20px;
-        background: white;
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius-md);
+        padding: 9px 16px;
+        background: var(--white);
+        font-size: 14px;
         cursor: pointer;
     }
 
     .btn-filter {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
+        background: var(--blue);
+        color: #fff;
         border: none;
-        border-radius: 40px;
-        padding: 10px 25px;
-        font-weight: 500;
-        transition: all 0.3s ease;
+        border-radius: var(--radius-md);
+        padding: 9px 22px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: background 0.15s;
     }
 
     .btn-filter:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        background: var(--blue-dark);
     }
 
     .btn-reset {
-        background: #f0f0f0;
-        color: #666;
-        border: none;
-        border-radius: 40px;
-        padding: 10px 25px;
-        transition: all 0.3s ease;
+        background: var(--gray-100);
+        color: var(--gray-600);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-md);
+        padding: 9px 22px;
+        font-weight: 500;
+        transition: all 0.15s;
     }
 
     .btn-reset:hover {
-        background: #e0e0e0;
+        background: var(--gray-200);
     }
 
-    /* Résultats */
-    .results-count {
-        margin-bottom: 25px;
-        color: #666;
-        font-size: 0.9rem;
+    /* ── RESULT COUNT ── */
+    .result-count {
+        font-size: 13px;
+        color: var(--gray-500);
+        margin-bottom: 20px;
     }
 
-    .results-count strong {
-        color: #667eea;
-        font-size: 1.1rem;
+    .result-count strong {
+        color: var(--blue);
+        font-weight: 700;
     }
 
-    /* Grille des terrains */
+    /* ── TERRAIN GRID ── */
     .terrain-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-        gap: 30px;
-        margin-bottom: 50px;
+        gap: 24px;
+        margin-bottom: 48px;
     }
 
-    /* Carte terrain */
     .terrain-card {
-        background: white;
-        border-radius: 20px;
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-xl);
         overflow: hidden;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        position: relative;
+        transition: box-shadow 0.2s, transform 0.2s;
     }
 
     .terrain-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 25px 40px rgba(0, 0, 0, 0.15);
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-4px);
     }
 
-    /* Badge sport */
+    /* sport badge */
     .sport-badge {
         position: absolute;
-        top: 15px;
-        right: 15px;
+        top: 14px;
+        right: 14px;
         background: rgba(0, 0, 0, 0.7);
-        backdrop-filter: blur(5px);
-        color: white;
-        padding: 5px 12px;
-        border-radius: 30px;
-        font-size: 0.75rem;
-        font-weight: 500;
+        backdrop-filter: blur(6px);
+        color: #fff;
+        padding: 4px 12px;
+        border-radius: 40px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
         z-index: 2;
     }
 
     .sport-badge i {
-        margin-right: 5px;
+        font-size: 10px;
+        margin-right: 4px;
     }
 
-    /* Image */
-    .terrain-image {
+    /* image */
+    .terrain-img {
         width: 100%;
-        height: 200px;
+        height: 190px;
         object-fit: cover;
-        transition: transform 0.5s ease;
+        display: block;
     }
 
-    .terrain-card:hover .terrain-image {
-        transform: scale(1.05);
-    }
-
-    .image-placeholder {
+    .img-placeholder {
         width: 100%;
-        height: 200px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        height: 190px;
+        background: var(--navy);
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
-    .image-placeholder i {
-        font-size: 60px;
-        color: white;
-        opacity: 0.5;
+    .img-placeholder i {
+        font-size: 48px;
+        color: rgba(255, 255, 255, 0.15);
     }
 
-    /* Contenu */
+    /* content */
     .terrain-content {
-        padding: 20px;
+        padding: 18px 20px;
     }
 
     .terrain-title {
-        font-size: 1.3rem;
-        font-weight: 600;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--gray-900);
         margin-bottom: 12px;
-        color: #333;
     }
 
-    .terrain-details {
-        margin-bottom: 15px;
-    }
-
-    .detail-item {
+    .details-row {
         display: flex;
         align-items: center;
         gap: 10px;
         margin-bottom: 8px;
-        color: #666;
-        font-size: 0.9rem;
+        font-size: 13px;
+        color: var(--gray-500);
     }
 
-    .detail-item i {
-        width: 20px;
-        color: #667eea;
+    .details-row i {
+        width: 18px;
+        color: var(--blue);
     }
 
     .rating {
@@ -235,47 +228,47 @@
     }
 
     .stars {
-        color: #ffc107;
+        color: #f59e0b;
+        font-size: 12px;
         letter-spacing: 2px;
     }
 
     .price {
-        font-size: 1.2rem;
+        font-size: 18px;
         font-weight: 700;
-        color: #28a745;
+        color: var(--green);
         margin: 12px 0;
     }
 
     .price small {
-        font-size: 0.8rem;
-        font-weight: normal;
-        color: #888;
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--gray-400);
     }
 
     .btn-book {
         display: block;
         width: 100%;
         text-align: center;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 12px;
-        border-radius: 40px;
-        text-decoration: none;
+        background: var(--blue);
+        color: #fff;
+        padding: 11px;
+        border-radius: var(--radius-md);
         font-weight: 600;
-        transition: all 0.3s ease;
-        margin-top: 15px;
+        font-size: 14px;
+        transition: background 0.15s;
+        margin-top: 16px;
     }
 
     .btn-book:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        background: var(--blue-dark);
     }
 
-    /* Pagination */
-    .pagination-container {
+    /* pagination */
+    .pagination-wrap {
         display: flex;
         justify-content: center;
-        margin-top: 40px;
+        margin-top: 20px;
     }
 
     .pagination {
@@ -284,54 +277,71 @@
         list-style: none;
     }
 
-    .pagination li a,
-    .pagination li span {
+    .pagination a,
+    .pagination span {
         display: inline-block;
-        padding: 8px 14px;
-        border-radius: 8px;
-        background: white;
-        color: #667eea;
+        padding: 7px 12px;
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        color: var(--gray-600);
+        font-size: 14px;
+        font-weight: 500;
         text-decoration: none;
-        transition: all 0.3s ease;
+        transition: all 0.15s;
     }
 
-    .pagination li.active span {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
+    .pagination a:hover {
+        border-color: var(--blue);
+        background: var(--blue-light);
+        color: var(--blue);
     }
 
-    .pagination li a:hover {
-        background: #667eea;
-        color: white;
+    .pagination .active span {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
     }
 
-    /* Empty state */
+    /* empty state */
     .empty-state {
         text-align: center;
-        padding: 60px;
-        background: white;
-        border-radius: 20px;
+        padding: 56px 24px;
+        background: var(--white);
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--gray-200);
     }
 
     .empty-state i {
-        font-size: 60px;
-        color: #ccc;
+        font-size: 48px;
+        color: var(--gray-300);
+        margin-bottom: 16px;
+    }
+
+    .empty-state h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--gray-700);
+        margin-bottom: 8px;
+    }
+
+    .empty-state p {
+        font-size: 14px;
+        color: var(--gray-400);
         margin-bottom: 20px;
     }
 
-    /* Responsive */
     @media (max-width: 768px) {
-        .page-hero {
-            padding: 30px 20px;
+        .hero-terrains {
+            padding: 32px 20px;
         }
 
-        .page-hero h1 {
+        .hero-terrains h1 {
             font-size: 1.8rem;
         }
 
         .filter-bar {
-            border-radius: 20px;
-            padding: 15px;
+            flex-direction: column;
+            align-items: stretch;
         }
 
         .filter-group {
@@ -343,30 +353,28 @@
             width: 100%;
         }
 
-        .terrain-grid {
-            grid-template-columns: 1fr;
+        .btn-filter,
+        .btn-reset {
+            width: 100%;
+            text-align: center;
         }
     }
 </style>
 @endpush
 
 @section('content')
-<!-- Hero Section -->
-<div class="page-hero">
-    <h1><i class="fas fa-map-marked-alt"></i> Terrains disponibles</h1>
-    <p>Découvrez notre sélection de terrains de sport de qualité</p>
+<div class="hero-terrains">
+    <h1>Terrains disponibles</h1>
+    <p>Trouvez le terrain idéal près de chez vous et réservez en quelques clics</p>
 </div>
 
-<!-- Barre de filtres -->
 <div class="filter-bar">
-    <form action="{{ route('terrains.index') }}" method="GET" style="display: flex; flex-wrap: wrap; gap: 15px; flex: 1; align-items: center;">
+    <form action="{{ route('terrains.index') }}" method="GET" style="display: flex; flex-wrap: wrap; gap: 16px; flex: 1; align-items: center;">
         <div class="filter-group">
             <input type="text" name="search" class="form-control"
-                placeholder="Rechercher un terrain..."
-                value="{{ request('search') }}"
-                style="flex: 1; min-width: 200px;">
-
-            <select name="sport" class="form-control" style="min-width: 150px;">
+                placeholder="Nom du terrain ou ville"
+                value="{{ request('search') }}">
+            <select name="sport" class="form-control">
                 <option value="">Tous les sports</option>
                 @foreach($sports as $sport)
                 <option value="{{ $sport->id_sport }}" {{ request('sport') == $sport->id_sport ? 'selected' : '' }}>
@@ -374,8 +382,7 @@
                 </option>
                 @endforeach
             </select>
-
-            <select name="city" class="form-control" style="min-width: 150px;">
+            <select name="city" class="form-control">
                 <option value="">Toutes les villes</option>
                 @foreach($cities as $city)
                 <option value="{{ $city }}" {{ request('city') == $city ? 'selected' : '' }}>
@@ -392,81 +399,80 @@
                 <option value="price_desc" {{ request('sort') == 'price_desc' ? 'selected' : '' }}>Prix décroissant</option>
                 <option value="name_asc" {{ request('sort') == 'name_asc' ? 'selected' : '' }}>Nom A-Z</option>
             </select>
-
-            <button type="submit" class="btn-filter">
-                <i class="fas fa-filter"></i> Filtrer
-            </button>
-            <a href="{{ route('terrains.index') }}" class="btn-reset">
-                <i class="fas fa-sync-alt"></i>
-            </a>
+            <button type="submit" class="btn-filter">Filtrer</button>
+            <a href="{{ route('terrains.index') }}" class="btn-reset">Réinitialiser</a>
         </div>
     </form>
 </div>
 
-<!-- Résultats -->
-<div class="results-count">
-    <i class="fas fa-list"></i> <strong>{{ $terrains->total() }}</strong> terrain(s) trouvé(s)
+<div class="result-count">
+    <i class="fas fa-map-marker-alt" style="margin-right: 6px;"></i>
+    <strong>{{ $terrains->total() }}</strong> terrain(s) trouvé(s)
 </div>
 
-<!-- Grille des terrains -->
 <div class="terrain-grid">
     @forelse($terrains as $terrain)
     @php
     $avgRating = $terrain->reviews->avg('rating');
     $reviewsCount = $terrain->reviews->count();
     @endphp
-    <div class="terrain-card">
+    <div class="terrain-card" style="position: relative;">
         <span class="sport-badge">
             <i class="fas fa-tag"></i> {{ $terrain->sport->name }}
         </span>
 
         @if($terrain->image)
-        <img src="{{ asset('storage/' . $terrain->image) }}"
-            alt="{{ $terrain->name }}"
-            class="terrain-image">
+        <img src="{{ asset('storage/' . $terrain->image) }}" class="terrain-img" alt="{{ $terrain->name }}">
         @else
-        <div class="image-placeholder">
+        <div class="img-placeholder">
             <i class="fas fa-futbol"></i>
         </div>
         @endif
 
         <div class="terrain-content">
             <h3 class="terrain-title">{{ $terrain->name }}</h3>
-
-            <div class="terrain-details">
-                <div class="detail-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>{{ $terrain->city }}</span>
-                </div>
-                <div class="detail-item">
-                    <i class="fas fa-location-dot"></i>
-                    <span>{{ Str::limit($terrain->address, 40) }}</span>
-                </div>
+            <div class="details-row">
+                <i class="fas fa-map-marker-alt"></i> {{ $terrain->city }}
+            </div>
+            <div class="details-row">
+                <i class="fas fa-location-dot"></i> {{ Str::limit($terrain->address, 40) }}
             </div>
 
             <div class="rating">
                 <div class="stars">
-                    @if($avgRating)
-                    @for($i = 1; $i <= 5; $i++)
-                        @if($i <=round($avgRating))
-                        <i class="fas fa-star"></i>
-                        @else
-                        <i class="far fa-star"></i>
-                        @endif
+                    @php
+                    $fullStars = floor($avgRating);
+                    $halfStar = ($avgRating - $fullStars) >= 0.5;
+                    $emptyStars = 5 - $fullStars - ($halfStar ? 1 : 0);
+                    @endphp
+
+                    @for($i = 1; $i <= $fullStars; $i++)
+                        <i class="fas fa-star" style="color: #f59e0b;"></i>
                         @endfor
-                        <span style="margin-left: 8px; color: #666;">({{ number_format($avgRating, 1) }})</span>
-                        @else
-                        @for($i = 1; $i <= 5; $i++)
-                            <i class="far fa-star"></i>
+
+                        @if($halfStar)
+                        <i class="fas fa-star-half-alt" style="color: #f59e0b;"></i>
+                        @endif
+
+                        @for($i = 1; $i <= $emptyStars; $i++)
+                            <i class="far fa-star" style="color: #cbd5e1;"></i>
                             @endfor
-                            <span style="margin-left: 8px; color: #999;">Aucun avis</span>
+
+                            @if($avgRating)
+                            <span style="margin-left: 8px; color: var(--gray-600); font-size: 13px;">
+                                ({{ number_format($avgRating, 1) }})
+                            </span>
+                            @else
+                            <span style="margin-left: 8px; color: var(--gray-400); font-size: 13px;">
+                                Aucun avis
+                            </span>
                             @endif
                 </div>
             </div>
 
             <div class="price">
                 <i class="fas fa-dollar-sign"></i> {{ number_format($terrain->price_per_hour, 2) }} DH
-                <small>/heure</small>
+                <small>/ heure</small>
             </div>
 
             <a href="{{ route('terrains.show', $terrain->id_terrain) }}" class="btn-book">
@@ -479,15 +485,14 @@
         <i class="fas fa-frown"></i>
         <h3>Aucun terrain trouvé</h3>
         <p>Essayez de modifier vos critères de recherche</p>
-        <a href="{{ route('terrains.index') }}" class="btn-filter" style="display: inline-block; margin-top: 15px;">
-            <i class="fas fa-sync-alt"></i> Réinitialiser les filtres
-        </a>
+        <a href="{{ route('terrains.index') }}" class="btn-filter">Réinitialiser les filtres</a>
     </div>
     @endforelse
 </div>
 
-<!-- Pagination -->
-<div class="pagination-container">
+@if($terrains->hasPages())
+<div class="pagination-wrap">
     {{ $terrains->links() }}
 </div>
+@endif
 @endsection
